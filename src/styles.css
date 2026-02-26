@@ -1,0 +1,11 @@
+@import "tailwindcss";
+
+@plugin "daisyui" {
+  themes: dark --default;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+}

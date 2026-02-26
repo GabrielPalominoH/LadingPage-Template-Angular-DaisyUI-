@@ -1,0 +1,21 @@
+<footer class="border-t border-base-300 bg-base-200">
+  <div
+    class="mx-auto flex max-w-7xl flex-col gap-8 px-4 py-12 sm:px-6 md:flex-row md:items-end md:justify-between lg:px-8"
+  >
+    <div class="space-y-3">
+      <a class="text-lg font-semibold tracking-tight" href="#hero">{{ brandName }}</a>
+      <p class="max-w-md text-sm text-base-content/70">
+        Angular freelancer indie para equipos que buscan impacto visual, performance y conversion.
+      </p>
+      <p class="text-xs text-base-content/60">Copyright {{ currentYear }}. Todos los derechos reservados.</p>
+    </div>
+
+    <ul class="flex flex-wrap gap-2">
+      @for (link of links; track link.href) {
+        <li>
+          <a class="btn btn-ghost btn-sm" [href]="link.href">{{ link.label }}</a>
+        </li>
+      }
+    </ul>
+  </div>
+</footer>

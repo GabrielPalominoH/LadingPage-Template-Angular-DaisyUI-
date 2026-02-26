@@ -1,0 +1,67 @@
+<section id="hero" class="py-24">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="hero overflow-hidden rounded-3xl bg-base-200 shadow-lg">
+      <div
+        class="hero-content w-full flex-col items-start gap-12 px-6 py-14 sm:px-10 lg:flex-row lg:items-center lg:justify-between lg:px-16"
+      >
+        <div class="max-w-2xl space-y-6">
+          <p
+            class="inline-flex rounded-full border border-primary/30 bg-primary/10 px-4 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-primary"
+          >
+            {{ content().badge }}
+          </p>
+
+          <h1 class="text-4xl font-semibold leading-tight tracking-tight sm:text-5xl lg:text-6xl">
+            {{ content().headline }}
+          </h1>
+
+          <p class="text-base text-base-content/70 sm:text-lg">
+            {{ content().subtext }}
+          </p>
+
+          <div class="flex flex-wrap gap-3">
+            <a class="btn btn-primary" [href]="content().primaryAction.href">
+              {{ content().primaryAction.label }}
+            </a>
+            <a class="btn btn-outline" [href]="content().secondaryAction.href">
+              {{ content().secondaryAction.label }}
+            </a>
+          </div>
+
+          <div class="inline-flex items-center gap-4 rounded-2xl border border-base-300 bg-base-100 px-5 py-3 shadow-lg">
+            <p class="text-3xl font-semibold text-primary">{{ content().socialProofValue }}</p>
+            <p class="max-w-56 text-sm text-base-content/70">
+              {{ content().socialProofLabel }}
+            </p>
+          </div>
+        </div>
+
+        <div class="w-full max-w-md">
+          <div class="card rounded-2xl border border-base-300 bg-base-100 shadow-lg">
+            <div class="card-body gap-4">
+              <p class="text-sm font-semibold uppercase tracking-wider text-primary/80">Entregables por sprint</p>
+              <ul class="space-y-3 text-sm text-base-content/80">
+                <li class="flex items-center justify-between">
+                  <span>Estructura de secciones</span>
+                  <span class="badge badge-success badge-outline">Hecho</span>
+                </li>
+                <li class="flex items-center justify-between">
+                  <span>Componentes escalables</span>
+                  <span class="badge badge-success badge-outline">Hecho</span>
+                </li>
+                <li class="flex items-center justify-between">
+                  <span>Tailwind + DaisyUI setup</span>
+                  <span class="badge badge-success badge-outline">Hecho</span>
+                </li>
+                <li class="flex items-center justify-between">
+                  <span>Deploy ready</span>
+                  <span class="badge badge-primary badge-outline">Siguiente</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

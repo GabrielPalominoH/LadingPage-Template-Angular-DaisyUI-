@@ -1,0 +1,58 @@
+<section id="pricing" class="bg-base-200 py-24">
+  <div class="mx-auto max-w-7xl space-y-12 px-4 sm:px-6 lg:px-8">
+    <app-section-title
+      eyebrow="Pricing"
+      title="Planes simples para diferentes etapas de crecimiento."
+      description="Dos planes para lanzarte rapido y una opcion destacada para acompanamiento continuo."
+      [centered]="true"
+    ></app-section-title>
+
+    <div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
+      @for (plan of plans(); track plan.name) {
+        <article
+          class="card rounded-2xl border shadow-lg transition-transform hover:-translate-y-1"
+          [class.border-primary]="plan.highlighted"
+          [class.border-base-300]="!plan.highlighted"
+          [class.bg-neutral]="plan.highlighted"
+          [class.text-neutral-content]="plan.highlighted"
+          [class.bg-base-100]="!plan.highlighted"
+        >
+          <div class="card-body gap-6 p-7">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-3">
+                <h3 class="text-2xl font-semibold tracking-tight">{{ plan.name }}</h3>
+                @if (plan.badge) {
+                  <span class="badge badge-primary badge-outline">{{ plan.badge }}</span>
+                }
+              </div>
+              <p class="text-sm opacity-80">{{ plan.description }}</p>
+            </div>
+
+            <div class="space-y-1">
+              <p class="text-4xl font-semibold">{{ plan.price }}</p>
+              <p class="text-xs uppercase tracking-wider opacity-70">{{ plan.period }}</p>
+            </div>
+
+            <ul class="space-y-3 text-sm">
+              @for (feature of plan.features; track feature) {
+                <li class="flex items-center gap-3">
+                  <span class="badge badge-success badge-xs"></span>
+                  <span class="opacity-90">{{ feature }}</span>
+                </li>
+              }
+            </ul>
+
+            <a
+              class="btn mt-2 w-full"
+              [class.btn-primary]="plan.highlighted"
+              [class.btn-outline]="!plan.highlighted"
+              href="#contacto"
+            >
+              {{ plan.ctaLabel }}
+            </a>
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>

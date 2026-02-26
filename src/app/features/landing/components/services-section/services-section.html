@@ -1,0 +1,26 @@
+<section id="services" class="bg-base-200 py-24">
+  <div class="mx-auto max-w-7xl space-y-12 px-4 sm:px-6 lg:px-8">
+    <app-section-title
+      eyebrow="Servicios"
+      title="Un stack completo para lanzar y escalar tu presencia digital."
+      description="Selecciona el nivel de soporte que necesitas hoy y crece sin rehacer todo manana."
+      [centered]="true"
+    ></app-section-title>
+
+    <div class="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
+      @for (service of services(); track service.title) {
+        <article class="card rounded-2xl border border-base-300 bg-base-100 shadow-lg">
+          <div class="card-body gap-4 p-7">
+            <span
+              class="inline-flex size-12 items-center justify-center rounded-2xl bg-primary/15 text-sm font-semibold text-primary"
+            >
+              {{ service.icon }}
+            </span>
+            <h3 class="text-xl font-semibold tracking-tight">{{ service.title }}</h3>
+            <p class="text-sm leading-relaxed text-base-content/70">{{ service.description }}</p>
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>

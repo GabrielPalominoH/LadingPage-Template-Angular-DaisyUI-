@@ -1,0 +1,21 @@
+<section id="stats" class="py-20">
+  <div class="mx-auto max-w-7xl space-y-12 px-4 sm:px-6 lg:px-8">
+    <app-section-title
+      title="Resultados medibles, no promesas vacias."
+      description="Cada proyecto arranca con objetivo claro y termina con metricas concretas."
+      [centered]="true"
+    ></app-section-title>
+
+    <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      @for (stat of stats(); track stat.label) {
+        <article class="card rounded-2xl border border-base-300 bg-base-100 shadow-lg">
+          <div class="card-body gap-3 p-6">
+            <p class="text-xs uppercase tracking-wider text-base-content/60">{{ stat.label }}</p>
+            <p class="text-4xl font-semibold tracking-tight text-primary">{{ stat.value }}</p>
+            <p class="text-sm text-base-content/70">{{ stat.description }}</p>
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>

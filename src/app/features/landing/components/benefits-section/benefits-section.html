@@ -1,0 +1,30 @@
+<section id="benefits" class="py-24">
+  <div class="mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
+    <div class="overflow-hidden rounded-3xl border border-base-300 shadow-lg">
+      <img
+        [ngSrc]="content().image.src"
+        [alt]="content().image.alt"
+        width="1200"
+        height="900"
+        class="h-full w-full object-cover"
+      />
+    </div>
+
+    <div class="space-y-8">
+      <app-section-title
+        [eyebrow]="content().eyebrow"
+        [title]="content().title"
+        [description]="content().description"
+      ></app-section-title>
+
+      <ul class="space-y-3">
+        @for (item of content().items; track item) {
+          <li class="flex items-start gap-3 rounded-2xl border border-base-300 bg-base-100 p-4 shadow-lg">
+            <span class="mt-1 inline-flex size-5 rounded-full bg-primary"></span>
+            <span class="text-sm leading-relaxed text-base-content/75">{{ item }}</span>
+          </li>
+        }
+      </ul>
+    </div>
+  </div>
+</section>
